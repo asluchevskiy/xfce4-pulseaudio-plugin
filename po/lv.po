@@ -49,7 +49,7 @@ msgstr "PulseAudio paneļa spraudnis"
 
 #: panel-plugin/pulseaudio-dialog.glade:151
 msgid "Enable keyboard _shortcuts for volume control"
-msgstr "Iespējot skaļuma vadības _īsinājumtaustiņus"
+msgstr "Iespējot skaļuma vadības _saīsnes"
 
 #: panel-plugin/pulseaudio-dialog.glade:155
 msgid ""
@@ -81,7 +81,7 @@ msgstr "Par skaņas izslēgšanu/ieslēgšanu tiek paziņots visos režīmos, iz
 
 #: panel-plugin/pulseaudio-dialog.glade:248
 msgid "Step size used when adjusting volume with mouse wheel or hotkeys."
-msgstr "Solis, ko izmanto, regulējot skaļumu ar peles ritenīti vai īsinājumtaustiņiem."
+msgstr "Solis, ko izmanto, regulējot skaļumu ar peles ritenīti vai saīsnēm."
 
 #: panel-plugin/pulseaudio-dialog.glade:254
 msgid "_Volume step:"
