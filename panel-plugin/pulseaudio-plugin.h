@@ -37,6 +37,9 @@ GType pulseaudio_plugin_get_type      (void) G_GNUC_CONST;
 
 void  pulseaudio_plugin_register_type (XfcePanelTypeModule *type_module);
 
+gint  pulseaudio_scroll_event_get_step (GdkEventScroll     *event,
+                                        gdouble            *accumulated_delta);
+
 #ifdef HAVE_LIBCANBERRA
 void  pulseaudio_plugin_play_sound    (PulseaudioPlugin    *pulseaudio_plugin,
                                        const char          *event_id,
