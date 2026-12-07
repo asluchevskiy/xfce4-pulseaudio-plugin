@@ -109,6 +109,9 @@ struct _PulseaudioButton
 
   PulseaudioMenu       *menu;
 
+  /* Sum of smooth scroll deltas that did not give a volume step yet */
+  gdouble               scroll_delta_y;
+
   gulong                connection_changed_id;
   gulong                volume_changed_id;
   gulong                recording_volume_changed_id;
@@ -177,8 +180,9 @@ pulseaudio_button_init (PulseaudioButton *button)
                                   GTK_STYLE_PROVIDER (css_provider),
                                   GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 
-  /* Intercept scroll events */
-  gtk_widget_add_events (GTK_WIDGET (button), GDK_SCROLL_MASK);
+  /* Intercept scroll events. Wayland sends touchpad and trackpoint
+   * scroll only as smooth events, thus also request smooth events. */
+  gtk_widget_add_events (GTK_WIDGET (button), GDK_SCROLL_MASK | GDK_SMOOTH_SCROLL_MASK);
 
   button->icon_size = 16;
 
@@ -293,13 +297,14 @@ pulseaudio_button_scroll_event (GtkWidget *widget, GdkEventScroll *event)
   gdouble           volume_step = pulseaudio_config_get_volume_step (button->config) / 100.0;
   gdouble           max_volume  = pulseaudio_config_get_volume_max (button->config) / 100.0;
   gdouble           new_volume;
+  gint              step        = pulseaudio_scroll_event_get_step (event, &button->scroll_delta_y);
 
-  if (event->direction == 1)  // decrease volume
+  if (step < 0)  // decrease volume
     new_volume = volume - volume_step;
-  else if (event->direction == 0)  // increase volume
+  else if (step > 0)  // increase volume
     new_volume = MIN (volume + volume_step, max_volume);
   else
-    new_volume = volume;
+    return TRUE;
 
   if (is_mic)
     pulseaudio_volume_set_volume_mic (button->volume, new_volume);
