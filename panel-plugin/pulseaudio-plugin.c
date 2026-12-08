@@ -683,6 +683,7 @@ pulseaudio_scroll_event_get_step (GdkEventScroll *event,
 {
   gint step;
 
+  g_return_val_if_fail (event != NULL, 0);
   g_return_val_if_fail (accumulated_delta != NULL, 0);
 
   switch (event->direction)
