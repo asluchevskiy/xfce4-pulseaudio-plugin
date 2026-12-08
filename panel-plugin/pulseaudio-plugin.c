@@ -701,13 +701,6 @@ pulseaudio_scroll_event_get_step (GdkEventScroll *event,
       return 0;
     }
 
-  /* The touchpad sends a stop event when the fingers leave it */
-  if (event->is_stop)
-    {
-      *accumulated_delta = 0.0;
-      return 0;
-    }
-
   /* When the scroll direction changes, start a new sum */
   if ((*accumulated_delta > 0.0 && event->delta_y < 0.0)
       || (*accumulated_delta < 0.0 && event->delta_y > 0.0))
