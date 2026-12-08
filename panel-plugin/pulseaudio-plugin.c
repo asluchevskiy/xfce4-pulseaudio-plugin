@@ -683,6 +683,8 @@ pulseaudio_scroll_event_get_step (GdkEventScroll *event,
 {
   gint step;
 
+  g_return_val_if_fail (accumulated_delta != NULL, 0);
+
   switch (event->direction)
     {
     case GDK_SCROLL_UP:
@@ -712,7 +714,7 @@ pulseaudio_scroll_event_get_step (GdkEventScroll *event,
 
   *accumulated_delta += event->delta_y;
 
-  if (*accumulated_delta > -1.0 && *accumulated_delta < 1.0)
+  if (ABS (*accumulated_delta) < 1.0)
     return 0;
 
   /* A positive delta_y scrolls down. Scroll down decreases the volume. */
